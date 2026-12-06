@@ -302,7 +302,12 @@
     if (c.includes('permission')) return 'Você não tem permissão para isso (talvez precise entrar de novo).';
     if (c.includes('unavailable') || c.includes('network')) return 'Sem conexão no momento. Tente de novo em instantes.';
     if (c.includes('popup-closed') || c.includes('cancelled-popup')) return 'Login cancelado.';
-    if (c.includes('unauthorized-domain')) return 'Login ainda não liberado para este site.';
+    if (c.includes('unauthorized-domain')) return 'O login com Google ainda não foi liberado para este site (domínio não autorizado no Firebase).';
+    if (c.includes('configuration-not-found') || c.includes('operation-not-allowed')) return 'O login com Google ainda está sendo ativado pela equipe. Tente de novo em alguns minutos.';
+    if (c.includes('popup-blocked')) return 'O navegador bloqueou a janela de login. Permita pop-ups para este site e tente de novo.';
+    if (c.includes('network-request-failed')) return 'Sem conexão com o Google agora. Confira a internet e tente de novo.';
+    if (c.includes('too-many-requests')) return 'Muitas tentativas seguidas. Espere um pouco e tente de novo.';
+    if (c.includes('user-disabled')) return 'Esta conta foi desativada na comunidade.';
     return 'Não deu certo agora. Tente de novo em instantes.';
   };
 
