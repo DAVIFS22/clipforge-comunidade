@@ -379,6 +379,7 @@
   const richText = (s) => linkify(s).replace(/\*\*([^*\n]{1,200})\*\*/g, '<b>$1</b>');   // **negrito**
   const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g, '<a href="$1" target="_blank" rel="noopener noreferrer nofollow">$1</a>');
   const ago = (d) => { if (!d) return 'agora'; const m = Math.round((Date.now() - d.getTime()) / 60000); if (m < 1) return 'agora'; if (m < 60) return `${m} min`; if (m < 1440) return `${Math.round(m / 60)} h`; if (m < 10080) return `${Math.round(m / 1440)} d`; return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }); };
+  const first = (n) => String(n || '').trim().split(/\s+/)[0] || 'Equipe';
   const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : String(n);
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200); }
   const friendly = (e) => {
@@ -543,7 +544,7 @@
       list.innerHTML = s.empty ? '<div class="muted">Seja o primeiro a comentar.</div>' : s.docs.map((d) => {
         const c = d.data(), mine = user && c.uid === user.uid;
         return `<div class="cmt"><img class="avatar" src="${esc(c.photo || '/icon.svg')}" alt="" referrerpolicy="no-referrer" onerror="this.src='/icon.svg'"><div class="bub">
-          <b>${esc(c.name || 'Usuário')}</b>${c.staff ? '<span class="staff">EQUIPE</span>' : ''}<small>${ago(c.createdAt?.toDate?.())}</small><div class="txt">${linkify(c.text)}</div>
+          <b>${esc(c.staff ? first(c.name) : (c.name || 'Usuário'))}</b>${c.staff ? `<span class="staff">${c.uid === owner ? 'DONO' : 'EQUIPE'}</span>` : ''}<small>${ago(c.createdAt?.toDate?.())}</small><div class="txt">${linkify(c.text)}</div>
           ${mine || isAdmin ? `<button class="x" data-a="cdel" data-cid="${d.id}" aria-label="Apagar comentário"><svg class="i"><use href="#i-x"/></svg></button>` : ''}
           ${isAdmin && !mine ? `<button class="x" style="right:30px" data-a="ban" data-uid="${esc(c.uid)}" aria-label="Bloquear pessoa"><svg class="i"><use href="#i-ban"/></svg></button>` : ''}
         </div></div>`;
@@ -559,7 +560,7 @@
     lastSend = Date.now();
     const btn = el.querySelector('[data-a=send]'); btn.disabled = true;
     try {
-      await addDoc(collection(db, 'posts', id, 'comments'), { uid: user.uid, name: (user.displayName || 'Usuário').slice(0, 60), photo: (user.photoURL || '').slice(0, 500), text, createdAt: serverTimestamp(), ...(isAdmin ? { staff: true } : {}) });
+      await addDoc(collection(db, 'posts', id, 'comments'), { uid: user.uid, name: (isAdmin ? first(user.displayName) : (user.displayName || 'Usuário')).slice(0, 60), photo: (user.photoURL || '').slice(0, 500), text, createdAt: serverTimestamp(), ...(isAdmin ? { staff: true } : {}) });
       ta.value = '';
     } catch (e) { toast(friendly(e)); lastSend = 0; }
     btn.disabled = false;
@@ -663,7 +664,7 @@
     let L = 0, C = 0; posts.forEach((p) => { L += likeN.get(p.id) || 0; C += cmtN.get(p.id) || 0; });
     $('stPosts').textContent = fmt(posts.length); $('stLikes').textContent = fmt(L); $('stCmts').textContent = fmt(C);
     $('swCmts').setAttribute('aria-checked', String(commentsOpen));
-    $('teamList').innerHTML = admins.map((u) => `<div><span class="tav">${ico('user')}</span>${esc(adminNames[u] || (user && u === user.uid ? (user.displayName || 'Você') : 'Administrador'))}${user && u === user.uid ? ' (você)' : ''}<span class="rl ${u === owner ? 'owner' : ''}">${u === owner ? 'DONO' : 'ADMIN'}</span></div>`).join('');
+    $('teamList').innerHTML = admins.map((u) => `<div><span class="tav">${ico('user')}</span>${esc(first(adminNames[u] || (user && u === user.uid ? user.displayName : '')) || 'Administrador')}${user && u === user.uid ? ' (você)' : ''}<span class="rl ${u === owner ? 'owner' : ''}">${u === owner ? 'DONO' : 'ADMIN'}</span></div>`).join('');
     if (!$('mgList').closest('.pane').classList.contains('hidden')) paintList();
   }
   $('swCmts').onclick = async () => {
