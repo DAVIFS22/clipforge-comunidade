@@ -544,7 +544,7 @@
       list.innerHTML = s.empty ? '<div class="muted">Seja o primeiro a comentar.</div>' : s.docs.map((d) => {
         const c = d.data(), mine = user && c.uid === user.uid;
         return `<div class="cmt"><img class="avatar" src="${esc(c.photo || '/icon.svg')}" alt="" referrerpolicy="no-referrer" onerror="this.src='/icon.svg'"><div class="bub">
-          <b>${esc(c.staff ? first(c.name) : (c.name || 'Usuário'))}</b>${c.staff ? `<span class="staff">${c.uid === owner ? 'DONO' : 'EQUIPE'}</span>` : ''}<small>${ago(c.createdAt?.toDate?.())}</small><div class="txt">${linkify(c.text)}</div>
+          <b>${esc(first(c.name).replace(/@.*/, '') || 'Usuário')}</b>${c.staff ? `<span class="staff">${c.uid === owner ? 'DONO' : 'EQUIPE'}</span>` : ''}<small>${ago(c.createdAt?.toDate?.())}</small><div class="txt">${linkify(c.text)}</div>
           ${mine || isAdmin ? `<button class="x" data-a="cdel" data-cid="${d.id}" aria-label="Apagar comentário"><svg class="i"><use href="#i-x"/></svg></button>` : ''}
           ${isAdmin && !mine ? `<button class="x" style="right:30px" data-a="ban" data-uid="${esc(c.uid)}" aria-label="Bloquear pessoa"><svg class="i"><use href="#i-ban"/></svg></button>` : ''}
         </div></div>`;
@@ -560,7 +560,7 @@
     lastSend = Date.now();
     const btn = el.querySelector('[data-a=send]'); btn.disabled = true;
     try {
-      await addDoc(collection(db, 'posts', id, 'comments'), { uid: user.uid, name: (isAdmin ? first(user.displayName) : (user.displayName || 'Usuário')).slice(0, 60), photo: (user.photoURL || '').slice(0, 500), text, createdAt: serverTimestamp(), ...(isAdmin ? { staff: true } : {}) });
+      await addDoc(collection(db, 'posts', id, 'comments'), { uid: user.uid, name: (first(user.displayName).replace(/@/g, '') || 'Usuário').slice(0, 40), photo: /^https:\/\/lh\d+\.googleusercontent\.com\/[^\s"<>]*$/.test(user.photoURL || '') ? user.photoURL.slice(0, 500) : '', text, createdAt: serverTimestamp(), ...(isAdmin ? { staff: true } : {}) });
       ta.value = '';
     } catch (e) { toast(friendly(e)); lastSend = 0; }
     btn.disabled = false;

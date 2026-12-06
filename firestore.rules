@@ -60,8 +60,10 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'text', 'createdAt', 'staff'])
           && request.resource.data.uid == request.auth.uid
           && cleanText(request.resource.data.text, 500)
-          && request.resource.data.name is string && request.resource.data.name.size() <= 60
+          // privacidade: só o primeiro nome (sem espaço e sem @ — nunca um e-mail) e foto só do Google
+          && request.resource.data.name is string && request.resource.data.name.matches('^[^@\\s]{1,40}$')
           && request.resource.data.photo is string && request.resource.data.photo.size() <= 500
+          && request.resource.data.photo.matches('^(https://lh[0-9]+\\.googleusercontent\\.com/[^\\s"<>]*)?$')
           && (!('staff' in request.resource.data) || (request.resource.data.staff == true && isAdmin()))
           && request.resource.data.createdAt == request.time;
         allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
