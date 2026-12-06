@@ -79,6 +79,53 @@
   .chk { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); cursor: pointer; user-select: none; }
   .chk input { accent-color: var(--accent); width: 18px; height: 18px; }
 
+  /* painel do administrador */
+  .admin { padding: 16px; margin-bottom: 14px; border-color: rgba(251,191,36,.4); background: linear-gradient(160deg, rgba(251,191,36,.07), rgba(255,255,255,.01) 40%), var(--surface); animation: up .5s var(--ease) both; }
+  .ah { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ah b { font-size: 1rem; }
+  .role { margin-left: 8px; font-size: .68rem; font-weight: 800; letter-spacing: .05em; padding: 3px 9px; border-radius: 99px; background: linear-gradient(140deg, #fde047, #f59e0b); color: #1a1205; vertical-align: 2px; }
+  .atabs { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid var(--line); }
+  .atabs button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+  .atabs button.on { background: rgba(251,191,36,.16); color: #fde68a; }
+  .astats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 6px; }
+  .astats div { padding: 10px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--line); text-align: center; }
+  .astats b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; } .astats span { font-size: .72rem; color: var(--muted); }
+  .pane { display: grid; gap: 8px; margin-top: 8px; animation: up .3s var(--ease) both; }
+  .lbl { font-size: .72rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; } .lbl em { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--dim); font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags button { min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line2); background: rgba(255,255,255,.04); color: var(--muted); font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer; transition: all .2s; }
+  .tags button.on { color: #fff; border-color: rgba(251,191,36,.6); background: rgba(251,191,36,.14); }
+  input#newTitle { width: 100%; min-height: 46px; border-radius: 14px; border: 1px solid var(--line2); background: rgba(0,0,0,.35); color: var(--text); font: inherit; font-size: 1rem; font-weight: 700; padding: 0 14px; }
+  input#newTitle:focus { outline: none; border-color: rgba(251,191,36,.6); }
+  .tools { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .tools button { width: 36px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); font: inherit; cursor: pointer; } .tools button:hover { background: rgba(255,255,255,.1); }
+  .tools .sep { width: 1px; height: 22px; background: var(--line2); margin: 0 4px; }
+  .preview { padding: 14px; border-radius: 16px; border: 1px dashed var(--line2); background: rgba(0,0,0,.2); }
+  .preview .txt { white-space: pre-wrap; line-height: 1.6; word-break: break-word; }
+  .row.end { justify-content: flex-end; }
+  .draft { font-size: .75rem; color: var(--dim); }
+  .mg { display: grid; gap: 8px; }
+  .mgi { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--line); }
+  .mgi .mt { flex: 1; min-width: 0; } .mgi .mt b { display: block; font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mgi .mt small { color: var(--dim); font-size: .74rem; }
+  .mgi .ib { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--muted); cursor: pointer; display: grid; place-items: center; } .mgi .ib:hover { color: #fff; background: rgba(255,255,255,.1); }
+  .mgi .ib.on { color: #fbbf24; } .mgi .ib.danger:hover { color: #fda4af; }
+  .mgi svg.i { width: 16px; height: 16px; }
+  .setrow { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--line); }
+  .setrow > div { flex: 1; } .setrow p { margin: 3px 0 0; }
+  .sw { position: relative; width: 50px; height: 30px; flex-shrink: 0; border-radius: 99px; border: 1px solid var(--line2); background: var(--surface3); cursor: pointer; }
+  .sw::before { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #d4d4d8; transition: transform .25s var(--ease); }
+  .sw[aria-checked="true"] { background: #f59e0b; } .sw[aria-checked="true"]::before { transform: translateX(20px); background: #fff; }
+  .team { display: grid; gap: 6px; }
+  .team div { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid var(--line); font-size: .88rem; }
+  .team .rl { margin-left: auto; font-size: .7rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.08); color: var(--muted); }
+  .team .rl.owner { background: linear-gradient(140deg, #fde047, #f59e0b); color: #1a1205; }
+  .small { font-size: .78rem; }
+  /* categoria + título nas publicações */
+  .ptag { display: inline-flex; align-items: center; gap: 5px; font-size: .7rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; margin: 6px 0 2px; background: rgba(255,255,255,.07); color: #d4d4d8; }
+  .ptag.dica { background: rgba(56,189,248,.14); color: #7dd3fc; } .ptag.atualizacao { background: rgba(52,211,153,.14); color: #6ee7b7; } .ptag.aviso { background: rgba(251,191,36,.16); color: #fde68a; } .ptag.novidade { background: rgba(244,63,94,.14); color: #fda4af; }
+  .ptitle { display: block; font-size: 1.05rem; font-weight: 800; margin-top: 4px; letter-spacing: -.01em; }
+  .staff { display: inline-block; margin-left: 6px; font-size: .62rem; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: linear-gradient(140deg, #fde047, #f59e0b); color: #1a1205; vertical-align: 1px; }
   /* feed */
   .post { padding: 16px; margin-bottom: 12px; position: relative; animation: up .45s var(--ease) both; scroll-margin-top: 80px; }
   .post.pinned { border-color: rgba(251,191,36,.35); }
@@ -181,13 +228,43 @@
     </div>
   </section>
 
-  <section class="card compose hidden" id="compose">
-    <div class="who"><svg class="i verified" style="width:16px;height:16px"><use href="#i-verified"/></svg>Publicando como ClipForge (somente você vê esta caixa)</div>
-    <textarea id="newText" maxlength="4000" placeholder="Escreva um aviso ou novidade para a comunidade…"></textarea>
-    <div class="row">
-      <label class="chk"><input type="checkbox" id="newPin">Fixar no topo</label>
-      <span class="count" id="newCount">0/4000</span>
-      <button class="btn primary" id="newGo" disabled>Publicar</button>
+  <section class="card admin hidden" id="compose">
+    <div class="ah">
+      <div><b>Painel do administrador</b><span class="role" id="roleBadge">Dono</span></div>
+      <div class="atabs" role="tablist"><button class="on" data-pt="new">Publicar</button><button data-pt="list">Publicações</button><button data-pt="cfg" id="cfgTab">Configurações</button></div>
+    </div>
+    <div class="astats"><div><b id="stPosts">0</b><span>publicações</span></div><div><b id="stLikes">0</b><span>curtidas</span></div><div><b id="stCmts">0</b><span>comentários</span></div></div>
+
+    <div class="pane" data-pp="new">
+      <div class="lbl">Categoria</div>
+      <div class="tags" id="tagPick">
+        <button data-tag="novidade" class="on">✨ Novidade</button><button data-tag="dica">💡 Dica</button><button data-tag="atualizacao">🚀 Atualização</button><button data-tag="aviso">⚠️ Aviso importante</button>
+      </div>
+      <div class="lbl">Título <em>(opcional)</em></div>
+      <input id="newTitle" maxlength="120" placeholder="Ex.: Nova versão com Cortar silêncios">
+      <div class="lbl">Texto</div>
+      <div class="tools"><button data-ins="**" title="Negrito"><b>B</b></button><button data-ins="link" title="Link">🔗</button><span class="sep"></span><button data-emo="🔥">🔥</button><button data-emo="🎉">🎉</button><button data-emo="✅">✅</button><button data-emo="🚀">🚀</button><button data-emo="📢">📢</button><button data-emo="💡">💡</button><button data-emo="❤️">❤️</button><button data-emo="👉">👉</button></div>
+      <textarea id="newText" maxlength="4000" placeholder="Escreva para a comunidade… Use **texto** para negrito. Links viram clicáveis."></textarea>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="newPin">Fixar no topo</label>
+        <span class="draft" id="draftInfo"></span>
+        <span class="count" id="newCount">0/4000</span>
+      </div>
+      <div class="lbl">Prévia</div>
+      <div class="preview" id="preview"><span class="muted">A prévia aparece aqui enquanto você escreve.</span></div>
+      <div class="row end">
+        <button class="btn ghost hidden" id="editCancel">Cancelar edição</button>
+        <button class="btn primary" id="newGo" disabled>Publicar</button>
+      </div>
+    </div>
+
+    <div class="pane hidden" data-pp="list"><div id="mgList" class="mg"></div></div>
+
+    <div class="pane hidden" data-pp="cfg">
+      <div class="setrow"><div><b>Comentários da comunidade</b><p class="muted">Desligado: só a equipe comenta. Ligado: quem entrar com Google também comenta.</p></div><button class="sw" id="swCmts" role="switch" aria-checked="false" aria-label="Comentários da comunidade"></button></div>
+      <div class="lbl">Equipe</div>
+      <div id="teamList" class="team"></div>
+      <p class="muted small">Para adicionar um administrador, ele entra uma vez no site com o Google e você me pede para adicioná-lo pelo e-mail.</p>
     </div>
   </section>
 
@@ -214,6 +291,8 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // links clicáveis (http/https), sempre abrindo em outra aba
+  const TAGS = { novidade: '✨ Novidade', dica: '💡 Dica', atualizacao: '🚀 Atualização', aviso: '⚠️ Aviso importante' };
+  const richText = (s) => linkify(s).replace(/\*\*([^*\n]{1,200})\*\*/g, '<b>$1</b>');   // **negrito**
   const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g, '<a href="$1" target="_blank" rel="noopener noreferrer nofollow">$1</a>');
   const ago = (d) => { if (!d) return 'agora'; const m = Math.round((Date.now() - d.getTime()) / 60000); if (m < 1) return 'agora'; if (m < 60) return `${m} min`; if (m < 1440) return `${Math.round(m / 60)} h`; if (m < 10080) return `${Math.round(m / 1440)} d`; return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }); };
   const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : String(n);
@@ -227,8 +306,9 @@
     return 'Não deu certo agora. Tente de novo em instantes.';
   };
 
-  let user = null, isAdmin = false, admins = [], bannedMe = false, commentsOpen = false;
-  onSnapshot(doc(db, 'config', 'settings'), (s) => { commentsOpen = !!(s.exists() && s.data().comments); render(); }, () => {});
+  let user = null, isAdmin = false, isOwner = false, admins = [], owner = '', adminNames = {}, bannedMe = false, commentsOpen = false;
+  onSnapshot(doc(db, 'config', 'settings'), (s) => { commentsOpen = !!(s.exists() && s.data().comments); render(); paintPanel(); }, () => {});
+  const roles = () => { isAdmin = !!(user && admins.includes(user.uid)); isOwner = !!(user && owner && user.uid === owner); };
   const open = new Set(), unsubC = new Map();
 
   // ------------------------------------------------ login
@@ -248,18 +328,19 @@
     $('outBtn').onclick = () => signOut(auth);
   }
   onAuthStateChanged(auth, async (u) => {
-    user = u; isAdmin = !!(u && admins.includes(u.uid));
+    user = u; roles();
     bannedMe = false;
     if (u) try { bannedMe = (await getDoc(doc(db, 'bans', u.uid))).exists(); } catch {}
-    renderAuth(); $('compose').classList.toggle('hidden', !isAdmin);
+    renderAuth(); view(); paintPanel();
     render();
   });
 
   // ------------------------------------------------ admins + feed (tempo real)
   onSnapshot(doc(db, 'config', 'admins'), (s) => {
-    admins = (s.exists() && s.data().uids) || [];
-    isAdmin = !!(user && admins.includes(user.uid));
-    $('compose').classList.toggle('hidden', !isAdmin); render();
+    const d = s.exists() ? s.data() : {};
+    owner = d.owner || ''; adminNames = d.names || {};
+    admins = [...new Set([owner, ...(d.uids || [])].filter(Boolean))];
+    roles(); view(); paintPanel(); render();
   }, () => {});
   let posts = [], loaded = false;
   onSnapshot(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(60)), (snap) => {
@@ -278,7 +359,7 @@
         if (user) { const mine = await getDoc(doc(db, 'posts', p.id, 'likes', user.uid)); mine.exists() ? liked.add(p.id) : liked.delete(p.id); }
       } catch {}
     }));
-    paintCounts();
+    paintCounts(); paintPanel();
   }
   function paintCounts() {
     posts.forEach((p) => {
@@ -298,7 +379,8 @@
         ${p.pinned ? '<div class="pin"><svg class="i"><use href="#i-pin"/></svg>Fixado</div>' : ''}
         <div class="top"><img class="pic" src="/icon.svg" alt="">
           <div class="meta"><div class="name">ClipForge <svg class="i verified"><use href="#i-verified"/></svg><small>· ${ago(p.createdAt)}${p.editedAt ? ' · editado' : ''}</small></div>
-          <div class="txt">${linkify(p.text)}</div></div></div>
+          ${p.tag ? `<span class="ptag ${esc(p.tag)}">${TAGS[p.tag] || ''}</span>` : ''}${p.title ? `<b class="ptitle">${esc(p.title)}</b>` : ''}
+          <div class="txt">${richText(p.text)}</div></div></div>
         <div class="bar">
           <button class="act like" data-a="like" aria-label="Curtir"><svg class="i"><use href="#i-heart"/></svg><span class="n">${fmt(likeN.get(p.id) || 0)}</span></button>
           <button class="act cmt-btn" data-a="cmts" aria-label="Comentários"><svg class="i"><use href="#i-chat"/></svg><span class="n">${fmt(cmtN.get(p.id) || 0)}</span></button>
@@ -372,7 +454,7 @@
       list.innerHTML = s.empty ? '<div class="muted">Seja o primeiro a comentar.</div>' : s.docs.map((d) => {
         const c = d.data(), mine = user && c.uid === user.uid;
         return `<div class="cmt"><img class="avatar" src="${esc(c.photo || '/icon.svg')}" alt="" referrerpolicy="no-referrer" onerror="this.src='/icon.svg'"><div class="bub">
-          <b>${esc(c.name || 'Usuário')}</b><small>${ago(c.createdAt?.toDate?.())}</small><div class="txt">${linkify(c.text)}</div>
+          <b>${esc(c.name || 'Usuário')}</b>${c.staff ? '<span class="staff">EQUIPE</span>' : ''}<small>${ago(c.createdAt?.toDate?.())}</small><div class="txt">${linkify(c.text)}</div>
           ${mine || isAdmin ? `<button class="x" data-a="cdel" data-cid="${d.id}" aria-label="Apagar comentário"><svg class="i"><use href="#i-x"/></svg></button>` : ''}
           ${isAdmin && !mine ? `<button class="x" style="right:30px" data-a="ban" data-uid="${esc(c.uid)}" aria-label="Bloquear pessoa"><svg class="i"><use href="#i-ban"/></svg></button>` : ''}
         </div></div>`;
@@ -388,7 +470,7 @@
     lastSend = Date.now();
     const btn = el.querySelector('[data-a=send]'); btn.disabled = true;
     try {
-      await addDoc(collection(db, 'posts', id, 'comments'), { uid: user.uid, name: (user.displayName || 'Usuário').slice(0, 60), photo: (user.photoURL || '').slice(0, 500), text, createdAt: serverTimestamp() });
+      await addDoc(collection(db, 'posts', id, 'comments'), { uid: user.uid, name: (user.displayName || 'Usuário').slice(0, 60), photo: (user.photoURL || '').slice(0, 500), text, createdAt: serverTimestamp(), ...(isAdmin ? { staff: true } : {}) });
       ta.value = '';
     } catch (e) { toast(friendly(e)); lastSend = 0; }
     btn.disabled = false;
@@ -399,19 +481,104 @@
     const g = location.hash === '#guias';
     $('guias').classList.toggle('hidden', !g); $('feed').classList.toggle('hidden', g);
     $('compose').classList.toggle('hidden', g || !isAdmin);
+    $('cfgTab').classList.toggle('hidden', !isOwner);
+    $('roleBadge').textContent = isOwner ? 'DONO' : 'ADMIN';
     document.querySelector('.prof').classList.toggle('hidden', g);
     document.querySelectorAll('.tabs a[data-view]').forEach((a) => a.classList.toggle('on', (a.dataset.view === 'guias') === g));
     if (g) scrollTo(0, 0);
   }
   addEventListener('hashchange', view); view();
 
-  // ------------------------------------------------ publicar (só administradores)
-  $('newText').addEventListener('input', () => { const n = $('newText').value.length; $('newCount').textContent = `${n}/4000`; $('newGo').disabled = !$('newText').value.trim(); });
+  // ------------------------------------------------ painel do administrador
+  let tag = 'novidade', editing = null;
+  const DRAFT = 'cf_draft_post';
+  $('compose').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-pt]');
+    if (t) { document.querySelectorAll('.atabs button').forEach((b) => b.classList.toggle('on', b === t)); document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('hidden', p.dataset.pp !== t.dataset.pt)); if (t.dataset.pt === 'list') paintList(); if (t.dataset.pt === 'cfg') paintPanel(); }
+    const g = e.target.closest('[data-tag]');
+    if (g) { tag = g.dataset.tag; document.querySelectorAll('#tagPick button').forEach((b) => b.classList.toggle('on', b === g)); preview(); saveDraft(); }
+    const ins = e.target.closest('[data-ins],[data-emo]');
+    if (ins) {
+      const ta = $('newText'), a = ta.selectionStart, b = ta.selectionEnd, sel = ta.value.slice(a, b);
+      let txt = ins.dataset.emo || '';
+      if (ins.dataset.ins === '**') txt = `**${sel || 'texto'}**`;
+      if (ins.dataset.ins === 'link') txt = sel && /^https?:/.test(sel) ? sel : 'https://';
+      ta.setRangeText(txt, a, b, 'end'); ta.focus(); ta.dispatchEvent(new Event('input'));
+    }
+  });
+  function preview() {
+    const text = $('newText').value, title = $('newTitle').value.trim();
+    $('newCount').textContent = `${text.length}/4000`;
+    $('newGo').disabled = !text.trim();
+    $('preview').innerHTML = text.trim() || title ? `<span class="ptag ${tag}">${TAGS[tag]}</span>${title ? `<b class="ptitle">${esc(title)}</b>` : ''}<div class="txt">${richText(text)}</div>` : '<span class="muted">A prévia aparece aqui enquanto você escreve.</span>';
+  }
+  let draftT = 0;
+  function saveDraft() {
+    if (editing) return;
+    clearTimeout(draftT);
+    draftT = setTimeout(() => {
+      try { localStorage.setItem(DRAFT, JSON.stringify({ tag, title: $('newTitle').value, text: $('newText').value, pin: $('newPin').checked })); $('draftInfo').textContent = $('newText').value ? 'Rascunho salvo' : ''; } catch {}
+    }, 400);
+  }
+  try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { tag = d.tag || tag; $('newTitle').value = d.title || ''; $('newText').value = d.text || ''; $('newPin').checked = !!d.pin; document.querySelectorAll('#tagPick button').forEach((b) => b.classList.toggle('on', b.dataset.tag === tag)); if (d.text) $('draftInfo').textContent = 'Rascunho recuperado'; } } catch {}
+  ['newText', 'newTitle'].forEach((id) => $(id).addEventListener('input', () => { preview(); saveDraft(); }));
+  $('newPin').addEventListener('change', saveDraft);
+  preview();
+  function resetComposer() {
+    editing = null; $('newTitle').value = ''; $('newText').value = ''; $('newPin').checked = false; tag = 'novidade';
+    document.querySelectorAll('#tagPick button').forEach((b) => b.classList.toggle('on', b.dataset.tag === tag));
+    $('newGo').textContent = 'Publicar'; $('editCancel').classList.add('hidden'); $('draftInfo').textContent = '';
+    try { localStorage.removeItem(DRAFT); } catch {}
+    preview();
+  }
+  $('editCancel').onclick = resetComposer;
   $('newGo').onclick = async () => {
-    const text = $('newText').value.trim(); if (!text) return;
+    const text = $('newText').value.trim(), title = $('newTitle').value.trim(); if (!text) return;
     $('newGo').disabled = true;
-    try { await addDoc(collection(db, 'posts'), { text, pinned: $('newPin').checked, createdAt: serverTimestamp() }); $('newText').value = ''; $('newPin').checked = false; $('newCount').textContent = '0/4000'; toast('Publicado!'); }
-    catch (e) { toast(friendly(e)); $('newGo').disabled = false; }
+    try {
+      if (editing) { await updateDoc(doc(db, 'posts', editing), { text, title, tag, pinned: $('newPin').checked, editedAt: serverTimestamp() }); toast('Publicação atualizada!'); }
+      else { await addDoc(collection(db, 'posts'), { text, ...(title ? { title } : {}), tag, pinned: $('newPin').checked, createdAt: serverTimestamp() }); toast('Publicado! 🎉'); }
+      resetComposer();
+    } catch (e) { toast(friendly(e)); $('newGo').disabled = false; }
+  };
+  function startEdit(id) {
+    const p = posts.find((x) => x.id === id); if (!p) return;
+    editing = id; tag = p.tag || 'novidade';
+    $('newTitle').value = p.title || ''; $('newText').value = p.text || ''; $('newPin').checked = !!p.pinned;
+    document.querySelectorAll('#tagPick button').forEach((b) => b.classList.toggle('on', b.dataset.tag === tag));
+    $('newGo').textContent = 'Salvar alterações'; $('editCancel').classList.remove('hidden'); $('draftInfo').textContent = 'Editando publicação';
+    document.querySelector('[data-pt="new"]').click(); preview();
+    $('compose').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function paintList() {
+    const box = $('mgList');
+    if (!posts.length) { box.innerHTML = '<p class="muted">Nenhuma publicação ainda.</p>'; return; }
+    box.innerHTML = posts.map((p) => `<div class="mgi" data-id="${p.id}"><div class="mt"><b>${esc(p.title || p.text.slice(0, 80))}</b><small>${TAGS[p.tag] || ''} · ${ago(p.createdAt)} · ♥ ${likeN.get(p.id) || 0} · 💬 ${cmtN.get(p.id) || 0}</small></div>
+      <button class="ib ${p.pinned ? 'on' : ''}" data-m="pin" title="${p.pinned ? 'Desafixar' : 'Fixar'}"><svg class="i"><use href="#i-pin"/></svg></button>
+      <button class="ib" data-m="edit" title="Editar">✏️</button>
+      <button class="ib danger" data-m="del" title="Apagar"><svg class="i"><use href="#i-trash"/></svg></button></div>`).join('');
+  }
+  $('mgList').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    const id = b.closest('[data-id]').dataset.id, p = posts.find((x) => x.id === id);
+    try {
+      if (b.dataset.m === 'edit') startEdit(id);
+      if (b.dataset.m === 'pin') { await updateDoc(doc(db, 'posts', id), { pinned: !p.pinned }); toast(p.pinned ? 'Desafixada.' : 'Fixada no topo.'); }
+      if (b.dataset.m === 'del' && confirm('Apagar esta publicação? Isso não pode ser desfeito.')) { await deleteDoc(doc(db, 'posts', id)); toast('Publicação apagada.'); }
+    } catch (err) { toast(friendly(err)); }
+  });
+  function paintPanel() {
+    if (!isAdmin) return;
+    let L = 0, C = 0; posts.forEach((p) => { L += likeN.get(p.id) || 0; C += cmtN.get(p.id) || 0; });
+    $('stPosts').textContent = fmt(posts.length); $('stLikes').textContent = fmt(L); $('stCmts').textContent = fmt(C);
+    $('swCmts').setAttribute('aria-checked', String(commentsOpen));
+    $('teamList').innerHTML = admins.map((u) => `<div>👤 ${esc(adminNames[u] || (user && u === user.uid ? (user.displayName || 'Você') : 'Administrador'))}${user && u === user.uid ? ' (você)' : ''}<span class="rl ${u === owner ? 'owner' : ''}">${u === owner ? 'DONO' : 'ADMIN'}</span></div>`).join('');
+    if (!$('mgList').closest('.pane').classList.contains('hidden')) paintList();
+  }
+  $('swCmts').onclick = async () => {
+    if (!isOwner) return;
+    try { await setDoc(doc(db, 'config', 'settings'), { comments: !commentsOpen }); toast(!commentsOpen ? 'Comentários da comunidade ligados.' : 'Comentários desligados: só a equipe comenta.'); }
+    catch (e) { toast(friendly(e)); }
   };
 </script>
 </body>
