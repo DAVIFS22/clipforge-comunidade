@@ -22,7 +22,8 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  body { overflow-x: hidden; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  .card, .post .meta, .cmts, .reply textarea { min-width: 0; }
   a { color: inherit; }
   svg.i { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hidden { display: none !important; }
@@ -132,7 +133,7 @@
   .pv .row.end .btn { min-height: 44px; } @media (max-width: 640px) { .pv .row.end .btn { flex: 1; } }
   .chk svg.i { width: 15px; height: 15px; color: var(--dim); }
   .draft { font-size: .75rem; color: var(--dim); margin-left: auto; }
-  .mg { display: grid; gap: 8px; }
+  .mg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; } .pane { grid-template-columns: minmax(0, 1fr); } .pane > * { min-width: 0; }
   .mgi { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(0,0,0,.22); border: 1px solid var(--line); transition: border-color .2s; }
   .mgi:hover { border-color: var(--line2); }
   .mti { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; background: rgba(255,255,255,.06); color: var(--muted); }
@@ -208,7 +209,7 @@
   .cmt:hover .x, .cmt .x:focus-visible { opacity: 1; } @media (hover: none) { .cmt .x { opacity: 1; } }
   .cmt .x svg.i { width: 14px; height: 14px; }
   .reply { display: flex; gap: 8px; align-items: flex-end; }
-  .reply textarea { min-height: 44px; height: 44px; font-size: .92rem; padding: 10px 12px; border-radius: 22px; }
+  .reply textarea { flex: 1; min-height: 44px; height: 44px; font-size: .92rem; padding: 10px 12px; border-radius: 22px; }
   .reply .btn { min-height: 44px; border-radius: 22px; }
   .muted { color: var(--muted); font-size: .88rem; }
   .login-hint { font-size: .85rem; color: var(--muted); }
@@ -534,7 +535,7 @@
       !isAdmin && !commentsOpen ? '<div class="login-hint">Por enquanto só a equipe do ClipForge comenta por aqui. Curta para mostrar que gostou!</div>'
       : !user ? '<div class="login-hint"><button data-a="login">Entre com Google</button> para comentar.</div>'
       : bannedMe ? '<div class="login-hint">Sua conta não pode comentar.</div>'
-      : `<div class="reply"><img class="avatar" src="${esc(user.photoURL || '/icon.svg')}" alt="" referrerpolicy="no-referrer"><textarea maxlength="500" placeholder="Escreva um comentário…"></textarea><button class="btn primary" data-a="send">Enviar</button></div>`}</div>`;
+      : `<div class="reply"><img class="avatar" src="${esc(user.photoURL || '/icon.svg')}" alt="" referrerpolicy="no-referrer"><textarea maxlength="500" placeholder="Comentar…" rows="1"></textarea><button class="btn primary" data-a="send">Enviar</button></div>`}</div>`;
     const ta = slot.querySelector('textarea');
     if (ta) ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendComment(el, id); } });
     unsubC.get(id)?.();
