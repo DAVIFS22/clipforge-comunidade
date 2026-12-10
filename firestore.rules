@@ -1,8 +1,10 @@
 rules_version = '2';
 // ClipForge Comunidade
 //  - Dono (config/admins.owner): cargo mais alto; publica, gerencia administradores e configurações.
-//  - Administradores (config/admins.uids): publicam e moderam.
-//  - Pessoas que entram com Google: curtem; comentam só quando o Dono liberar (config/settings.comments).
+//  - Administradores (config/admins.uids): publicam, editam guias e moderam.
+//  - Pessoas que entram com Google: curtem; comentam nos guias sempre e nas publicações só quando o Dono liberar
+//    (config/settings.comments).
+//  Privacidade: comentários guardam só o primeiro nome (sem espaço e sem @, nunca um e-mail) e a foto do Google.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -13,6 +15,27 @@ service cloud.firestore {
     function commentsOpen() { return get(/databases/$(database)/documents/config/settings).data.comments == true; }
     function cleanText(t, max) { return t is string && t.trim().size() > 0 && t.size() <= max; }
     function okTag(t) { return t in ['novidade', 'dica', 'atualizacao', 'aviso']; }
+    function okName(n) { return n is string && n.matches('^[^@\\s]{1,40}$'); }
+
+    // campos opcionais das publicações (compatível com as publicações antigas, que não têm esses campos)
+    function okPostExtras(d) {
+      return (!('title' in d) || (d.title is string && d.title.size() <= 120))
+        && (!('images' in d) || (d.images is list && d.images.size() <= 4))
+        && (!('publishAt' in d) || d.publishAt is timestamp);
+    }
+
+    // mesmo formato e limites para comentários em publicações e em guias
+    function okComment() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'name', 'photo', 'text', 'createdAt', 'staff'])
+        && d.uid == request.auth.uid
+        && cleanText(d.text, 500)
+        && okName(d.name)
+        && d.photo is string && d.photo.size() <= 500
+        && d.photo.matches('^(https://lh[0-9]+\\.googleusercontent\\.com/[^\\s"<>]*)?$')
+        && (!('staff' in d) || (d.staff == true && isAdmin()))
+        && d.createdAt == request.time;
+    }
 
     match /config/admins {
       allow read: if true;
@@ -28,47 +51,103 @@ service cloud.firestore {
 
     match /bans/{uid} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
-      allow write: if isAdmin();
+      // guarda só o primeiro nome (para a lista de bloqueados) e a data
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['at', 'name'])
+        && (!('name' in request.resource.data) || okName(request.resource.data.name));
+      allow delete: if isAdmin();
+    }
+
+    // imagens das publicações (Firestore em vez de Storage): data URL WebP/JPEG comprimida no navegador
+    match /media/{mediaId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['data', 'w', 'h', 'createdAt', 'by'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 900000
+        && request.resource.data.data.matches('^data:image/(webp|jpeg);base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.w is int && request.resource.data.w > 0 && request.resource.data.w <= 4096
+        && request.resource.data.h is int && request.resource.data.h > 0 && request.resource.data.h <= 4096
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // rascunhos da equipe (só administradores veem)
+    match /drafts/{draftId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['text', 'title', 'tag', 'pinned', 'images', 'publishAt', 'updatedAt'])
+        && request.resource.data.text is string && request.resource.data.text.size() <= 4000
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && okTag(request.resource.data.tag) && request.resource.data.pinned is bool
+        && request.resource.data.images is list && request.resource.data.images.size() <= 4
+        && (request.resource.data.publishAt == null || request.resource.data.publishAt is timestamp)
+        && request.resource.data.updatedAt == request.time;
     }
 
     match /posts/{postId} {
+      // publicações agendadas (publishAt no futuro) são escondidas pelo site para quem não é da equipe;
+      // as regras não conseguem filtrar isso em consultas de lista sem quebrar as publicações antigas.
       allow read: if true;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['text', 'title', 'tag', 'pinned', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['text', 'title', 'tag', 'pinned', 'createdAt', 'images', 'publishAt'])
         && cleanText(request.resource.data.text, 4000)
-        && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 120))
         && okTag(request.resource.data.tag)
         && request.resource.data.pinned is bool
+        && okPostExtras(request.resource.data)
         && request.resource.data.createdAt == request.time;
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'title', 'tag', 'pinned', 'editedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'title', 'tag', 'pinned', 'editedAt', 'images', 'publishAt'])
         && cleanText(request.resource.data.text, 4000) && okTag(request.resource.data.tag)
         && request.resource.data.pinned is bool
-        && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 120));
+        && okPostExtras(request.resource.data);
       allow delete: if isAdmin();
 
       match /likes/{uid} {
         allow read: if true;
+        // 'uid' é opcional (curtidas antigas só têm 'at'); quando existe, permite achar as próprias curtidas
         allow create: if signedIn() && request.auth.uid == uid && !banned()
-          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+          && request.resource.data.keys().hasOnly(['at', 'uid'])
+          && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid)
+          && request.resource.data.at == request.time;
         allow delete: if signedIn() && request.auth.uid == uid;
       }
 
       match /comments/{commentId} {
         allow read: if true;
-        allow create: if signedIn() && !banned() && (isAdmin() || commentsOpen())
-          && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'text', 'createdAt', 'staff'])
-          && request.resource.data.uid == request.auth.uid
-          && cleanText(request.resource.data.text, 500)
-          // privacidade: só o primeiro nome (sem espaço e sem @ — nunca um e-mail) e foto só do Google
-          && request.resource.data.name is string && request.resource.data.name.matches('^[^@\\s]{1,40}$')
-          && request.resource.data.photo is string && request.resource.data.photo.size() <= 500
-          && request.resource.data.photo.matches('^(https://lh[0-9]+\\.googleusercontent\\.com/[^\\s"<>]*)?$')
-          && (!('staff' in request.resource.data) || (request.resource.data.staff == true && isAdmin()))
-          && request.resource.data.createdAt == request.time;
+        allow create: if signedIn() && !banned() && (isAdmin() || commentsOpen()) && okComment();
         allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
         allow update: if false;
       }
+    }
+
+    // guias: leitura pública, só a equipe escreve
+    match /guides/{guideId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && guideId.matches('^[a-z0-9-]{1,60}$')
+        && request.resource.data.keys().hasOnly(['title', 'body', 'order', 'icon', 'updatedAt'])
+        && cleanText(request.resource.data.title, 120)
+        && cleanText(request.resource.data.body, 6000)
+        && request.resource.data.order is number
+        && request.resource.data.icon is string && request.resource.data.icon.size() <= 20
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+
+      // dúvidas nos guias: aberto a quem entrou com Google (não depende de config/settings.comments)
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if signedIn() && !banned() && okComment();
+        allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+        allow update: if false;
+      }
+    }
+
+    // consultas de grupo (perfil "Meus comentários", "Apagar meus dados" e a caixa de moderação)
+    match /{path=**}/comments/{commentId} {
+      allow read: if true;
+    }
+    match /{path=**}/likes/{likeId} {
+      allow read: if true;
     }
   }
 }
